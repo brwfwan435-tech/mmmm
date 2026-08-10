@@ -1,0 +1,2108 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>مدارس الوفاء | نحو تعليم يصنع المستقبل</title>
+
+    <meta name="description"
+          content="الموقع الرسمي لمدارس الوفاء - بيئة تعليمية متميزة تجمع بين العلم والقيم والإبداع.">
+
+    <meta name="theme-color" content="#123c69">
+
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&display=swap"
+          rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <style>
+
+        /* =========================================================
+           المتغيرات
+        ========================================================= */
+
+        :root {
+            --primary: #123c69;
+            --primary-dark: #082744;
+            --primary-light: #1d5d98;
+
+            --gold: #d9ad42;
+            --gold-light: #f1d37a;
+
+            --white: #ffffff;
+            --black: #111827;
+
+            --bg: #f7f9fc;
+            --card: #ffffff;
+
+            --text: #243447;
+            --muted: #718096;
+
+            --border: #e5eaf0;
+
+            --shadow-sm:
+                0 5px 15px rgba(0,0,0,0.06);
+
+            --shadow-md:
+                0 12px 35px rgba(18,60,105,0.12);
+
+            --shadow-lg:
+                0 25px 60px rgba(18,60,105,0.18);
+
+            --radius-sm: 10px;
+            --radius-md: 18px;
+            --radius-lg: 30px;
+
+            --transition:
+                all .35s cubic-bezier(.4,0,.2,1);
+        }
+
+        /* =========================================================
+           الوضع الليلي
+        ========================================================= */
+
+        body.dark {
+            --bg: #0c1622;
+            --card: #122333;
+
+            --text: #edf4fa;
+            --muted: #aab8c5;
+
+            --border: #22394d;
+
+            --shadow-sm:
+                0 5px 15px rgba(0,0,0,.25);
+
+            --shadow-md:
+                0 12px 35px rgba(0,0,0,.35);
+
+            --shadow-lg:
+                0 25px 60px rgba(0,0,0,.45);
+        }
+
+        /* =========================================================
+           Reset
+        ========================================================= */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: "Cairo", sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.8;
+            overflow-x: hidden;
+            transition: var(--transition);
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        button {
+            font-family: inherit;
+        }
+
+        .container {
+            width: min(1200px, 92%);
+            margin: auto;
+        }
+
+        /* =========================================================
+           شريط علوي
+        ========================================================= */
+
+        .top-bar {
+            background: var(--primary-dark);
+            color: #fff;
+            padding: 8px 0;
+            font-size: 14px;
+        }
+
+        .top-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .top-info {
+            display: flex;
+            gap: 22px;
+            flex-wrap: wrap;
+        }
+
+        .top-info span {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+        }
+
+        .top-info i {
+            color: var(--gold-light);
+        }
+
+        .social-top {
+            display: flex;
+            gap: 12px;
+        }
+
+        .social-top a {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            transition: var(--transition);
+        }
+
+        .social-top a:hover {
+            background: var(--gold);
+            color: var(--primary-dark);
+            transform: translateY(-3px);
+        }
+
+        /* =========================================================
+           Navbar
+        ========================================================= */
+
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: rgba(255,255,255,.95);
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid var(--border);
+            transition: var(--transition);
+        }
+
+        body.dark .navbar {
+            background: rgba(18,35,51,.95);
+        }
+
+        .nav-content {
+            min-height: 78px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 30px;
+        }
+
+        /* الشعار */
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-icon {
+            width: 52px;
+            height: 52px;
+            border-radius: 15px;
+            background:
+                linear-gradient(135deg,
+                var(--primary),
+                var(--primary-light));
+
+            color: white;
+
+            display: grid;
+            place-items: center;
+
+            font-size: 25px;
+
+            box-shadow:
+                0 8px 20px rgba(18,60,105,.25);
+        }
+
+        .logo-text h1 {
+            font-size: 20px;
+            color: var(--primary);
+            font-weight: 900;
+            line-height: 1.2;
+        }
+
+        body.dark .logo-text h1 {
+            color: white;
+        }
+
+        .logo-text span {
+            font-size: 11px;
+            color: var(--gold);
+            font-weight: 700;
+        }
+
+        /* روابط */
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .nav-links a {
+            position: relative;
+            padding: 10px 13px;
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--text);
+            border-radius: 10px;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+            background: rgba(18,60,105,.06);
+        }
+
+        .nav-links a.active {
+            color: var(--primary);
+        }
+
+        .nav-links a.active::after {
+            content: "";
+            position: absolute;
+            bottom: 2px;
+            right: 50%;
+            transform: translateX(50%);
+            width: 22px;
+            height: 3px;
+            border-radius: 10px;
+            background: var(--gold);
+        }
+
+        /* أدوات */
+
+        .nav-tools {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .icon-btn {
+            width: 42px;
+            height: 42px;
+            border: 1px solid var(--border);
+            background: var(--card);
+            color: var(--text);
+            border-radius: 12px;
+            cursor: pointer;
+            display: grid;
+            place-items: center;
+            transition: var(--transition);
+        }
+
+        .icon-btn:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .menu-btn {
+            display: none;
+        }
+
+        /* =========================================================
+           Hero
+        ========================================================= */
+
+        .hero {
+            min-height: 650px;
+            position: relative;
+            overflow: hidden;
+
+            background:
+                linear-gradient(
+                    90deg,
+                    rgba(8,39,68,.94),
+                    rgba(18,60,105,.72),
+                    rgba(18,60,105,.30)
+                ),
+                url("https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=1800&q=85")
+                center/cover no-repeat;
+
+            display: flex;
+            align-items: center;
+        }
+
+        .hero::before {
+            content: "";
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            border: 1px solid rgba(255,255,255,.12);
+            border-radius: 50%;
+            left: -180px;
+            bottom: -200px;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 700px;
+            color: white;
+            padding: 80px 0;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            padding: 8px 17px;
+            border-radius: 50px;
+            background: rgba(255,255,255,.12);
+            border: 1px solid rgba(255,255,255,.22);
+            backdrop-filter: blur(8px);
+            color: var(--gold-light);
+            font-size: 14px;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .hero h2 {
+            font-size: clamp(2.3rem, 5vw, 4.4rem);
+            line-height: 1.25;
+            font-weight: 900;
+            margin-bottom: 20px;
+        }
+
+        .hero h2 span {
+            color: var(--gold-light);
+        }
+
+        .hero p {
+            font-size: 1.15rem;
+            color: rgba(255,255,255,.87);
+            max-width: 650px;
+            margin-bottom: 30px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 13px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            border: none;
+            cursor: pointer;
+
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+
+            padding: 13px 25px;
+            border-radius: 50px;
+
+            font-size: 15px;
+            font-weight: 800;
+
+            transition: var(--transition);
+        }
+
+        .btn-primary {
+            color: var(--primary-dark);
+            background: var(--gold);
+            box-shadow: 0 10px 25px rgba(217,173,66,.25);
+        }
+
+        .btn-primary:hover {
+            background: var(--gold-light);
+            transform: translateY(-4px);
+            box-shadow: 0 15px 35px rgba(217,173,66,.35);
+        }
+
+        .btn-outline {
+            color: white;
+            border: 1px solid rgba(255,255,255,.35);
+            background: rgba(255,255,255,.08);
+            backdrop-filter: blur(8px);
+        }
+
+        .btn-outline:hover {
+            background: white;
+            color: var(--primary);
+            transform: translateY(-4px);
+        }
+
+        /* =========================================================
+           الإحصائيات
+        ========================================================= */
+
+        .stats {
+            position: relative;
+            z-index: 5;
+            margin-top: -55px;
+        }
+
+        .stats-box {
+            background: var(--card);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-lg);
+            border: 1px solid var(--border);
+
+            display: grid;
+            grid-template-columns: repeat(4,1fr);
+            overflow: hidden;
+        }
+
+        .stat {
+            text-align: center;
+            padding: 30px 15px;
+            position: relative;
+        }
+
+        .stat:not(:last-child)::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 25%;
+            width: 1px;
+            height: 50%;
+            background: var(--border);
+        }
+
+        .stat-icon {
+            width: 48px;
+            height: 48px;
+            margin: auto auto 10px;
+
+            display: grid;
+            place-items: center;
+
+            border-radius: 14px;
+
+            background:
+                rgba(18,60,105,.08);
+
+            color: var(--primary);
+
+            font-size: 20px;
+        }
+
+        .stat h3 {
+            font-size: 28px;
+            color: var(--primary);
+            font-weight: 900;
+        }
+
+        body.dark .stat h3 {
+            color: var(--gold-light);
+        }
+
+        .stat p {
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        /* =========================================================
+           العناوين
+        ========================================================= */
+
+        .section {
+            padding: 100px 0;
+        }
+
+        .section-head {
+            max-width: 700px;
+            margin: 0 auto 55px;
+            text-align: center;
+        }
+
+        .section-label {
+            color: var(--gold);
+            font-weight: 800;
+            font-size: 14px;
+            margin-bottom: 7px;
+        }
+
+        .section-title {
+            color: var(--primary);
+            font-size: clamp(1.9rem,4vw,2.8rem);
+            font-weight: 900;
+            margin-bottom: 12px;
+        }
+
+        body.dark .section-title {
+            color: white;
+        }
+
+        .section-desc {
+            color: var(--muted);
+            font-size: 15px;
+        }
+
+        /* =========================================================
+           من نحن
+        ========================================================= */
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .about-image {
+            position: relative;
+        }
+
+        .about-image img {
+            width: 100%;
+            height: 480px;
+            object-fit: cover;
+            border-radius: 30px;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .experience {
+            position: absolute;
+            bottom: -25px;
+            right: -20px;
+
+            width: 150px;
+            height: 150px;
+
+            background: var(--gold);
+            color: var(--primary-dark);
+
+            border-radius: 25px;
+
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+
+            box-shadow: var(--shadow-lg);
+
+            border: 7px solid var(--bg);
+        }
+
+        .experience strong {
+            font-size: 36px;
+            font-weight: 900;
+            line-height: 1;
+        }
+
+        .experience span {
+            font-size: 12px;
+            font-weight: 800;
+        }
+
+        .about-content h3 {
+            color: var(--primary);
+            font-size: 30px;
+            font-weight: 900;
+            margin-bottom: 15px;
+        }
+
+        body.dark .about-content h3 {
+            color: white;
+        }
+
+        .about-content > p {
+            color: var(--muted);
+            margin-bottom: 22px;
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+            margin-bottom: 28px;
+        }
+
+        .feature {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--text);
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        .feature i {
+            color: var(--gold);
+            font-size: 17px;
+        }
+
+        /* =========================================================
+           المراحل الدراسية
+        ========================================================= */
+
+        .stages {
+            background:
+                linear-gradient(
+                    180deg,
+                    rgba(18,60,105,.04),
+                    transparent
+                );
+        }
+
+        .stage-grid {
+            display: grid;
+            grid-template-columns: repeat(3,1fr);
+            gap: 22px;
+        }
+
+        .stage-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: 35px 25px;
+            text-align: center;
+            transition: var(--transition);
+            box-shadow: var(--shadow-sm);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stage-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(
+                90deg,
+                var(--primary),
+                var(--gold)
+            );
+            transform: scaleX(0);
+            transform-origin: right;
+            transition: var(--transition);
+        }
+
+        .stage-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .stage-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .stage-icon {
+            width: 75px;
+            height: 75px;
+            margin: 0 auto 18px;
+
+            display: grid;
+            place-items: center;
+
+            border-radius: 22px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    rgba(18,60,105,.12),
+                    rgba(217,173,66,.12)
+                );
+
+            color: var(--primary);
+            font-size: 30px;
+        }
+
+        .stage-card h3 {
+            color: var(--primary);
+            font-size: 20px;
+            margin-bottom: 9px;
+        }
+
+        body.dark .stage-card h3 {
+            color: white;
+        }
+
+        .stage-card p {
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        /* =========================================================
+           الأخبار
+        ========================================================= */
+
+        .news-grid {
+            display: grid;
+            grid-template-columns: repeat(3,1fr);
+            gap: 24px;
+        }
+
+        .news-card {
+            background: var(--card);
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+        }
+
+        .news-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .news-image {
+            height: 210px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .news-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform .6s ease;
+        }
+
+        .news-card:hover .news-image img {
+            transform: scale(1.08);
+        }
+
+        .news-date {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+
+            background: var(--gold);
+            color: var(--primary-dark);
+
+            padding: 7px 13px;
+            border-radius: 9px;
+
+            font-size: 12px;
+            font-weight: 800;
+        }
+
+        .news-content {
+            padding: 22px;
+        }
+
+        .news-content h3 {
+            color: var(--primary);
+            font-size: 18px;
+            margin-bottom: 10px;
+        }
+
+        body.dark .news-content h3 {
+            color: white;
+        }
+
+        .news-content p {
+            color: var(--muted);
+            font-size: 13px;
+            margin-bottom: 15px;
+        }
+
+        .read-more {
+            color: var(--primary);
+            font-weight: 800;
+            font-size: 13px;
+            display: inline-flex;
+            gap: 7px;
+            align-items: center;
+        }
+
+        body.dark .read-more {
+            color: var(--gold-light);
+        }
+
+        /* =========================================================
+           دعوة للتسجيل
+        ========================================================= */
+
+        .cta {
+            padding: 80px 0;
+        }
+
+        .cta-box {
+            background:
+                linear-gradient(
+                    135deg,
+                    var(--primary-dark),
+                    var(--primary)
+                );
+
+            color: white;
+
+            border-radius: 30px;
+            padding: 65px 50px;
+
+            position: relative;
+            overflow: hidden;
+
+            box-shadow: var(--shadow-lg);
+
+            text-align: center;
+        }
+
+        .cta-box::before,
+        .cta-box::after {
+            content: "";
+            position: absolute;
+
+            width: 250px;
+            height: 250px;
+
+            border: 1px solid rgba(255,255,255,.1);
+            border-radius: 50%;
+        }
+
+        .cta-box::before {
+            right: -100px;
+            top: -100px;
+        }
+
+        .cta-box::after {
+            left: -100px;
+            bottom: -100px;
+        }
+
+        .cta-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .cta-box h2 {
+            font-size: 32px;
+            font-weight: 900;
+            margin-bottom: 12px;
+        }
+
+        .cta-box p {
+            color: rgba(255,255,255,.8);
+            max-width: 650px;
+            margin: 0 auto 25px;
+        }
+
+        /* =========================================================
+           التواصل
+        ========================================================= */
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: .8fr 1.2fr;
+            gap: 30px;
+        }
+
+        .contact-info,
+        .contact-form {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: 35px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .contact-item {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .contact-icon {
+            min-width: 48px;
+            height: 48px;
+
+            display: grid;
+            place-items: center;
+
+            border-radius: 13px;
+
+            background: rgba(18,60,105,.08);
+            color: var(--primary);
+        }
+
+        .contact-item h4 {
+            color: var(--primary);
+            margin-bottom: 2px;
+        }
+
+        body.dark .contact-item h4 {
+            color: white;
+        }
+
+        .contact-item p {
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 7px;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 13px 15px;
+
+            border: 1px solid var(--border);
+            border-radius: 12px;
+
+            outline: none;
+
+            background: var(--bg);
+            color: var(--text);
+
+            font-family: inherit;
+
+            transition: var(--transition);
+        }
+
+        .form-control:focus {
+            border-color: var(--primary);
+            box-shadow:
+                0 0 0 3px rgba(18,60,105,.08);
+        }
+
+        textarea.form-control {
+            min-height: 130px;
+            resize: vertical;
+        }
+
+        /* =========================================================
+           Footer
+        ========================================================= */
+
+        footer {
+            background: var(--primary-dark);
+            color: white;
+            padding-top: 65px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1.4fr 1fr 1fr 1.2fr;
+            gap: 40px;
+            padding-bottom: 45px;
+        }
+
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 18px;
+        }
+
+        .footer-logo-icon {
+            width: 45px;
+            height: 45px;
+            border-radius: 12px;
+            background: var(--gold);
+            color: var(--primary-dark);
+            display: grid;
+            place-items: center;
+        }
+
+        .footer h3 {
+            color: white;
+            font-size: 17px;
+            margin-bottom: 18px;
+        }
+
+        .footer-about {
+            color: rgba(255,255,255,.65);
+            font-size: 13px;
+            line-height: 2;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: rgba(255,255,255,.65);
+            font-size: 13px;
+        }
+
+        .footer-links a:hover {
+            color: var(--gold-light);
+            padding-right: 5px;
+        }
+
+        .footer-social {
+            display: flex;
+            gap: 10px;
+            margin-top: 18px;
+        }
+
+        .footer-social a {
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            background: rgba(255,255,255,.08);
+            display: grid;
+            place-items: center;
+            transition: var(--transition);
+        }
+
+        .footer-social a:hover {
+            background: var(--gold);
+            color: var(--primary-dark);
+            transform: translateY(-4px);
+        }
+
+        .copyright {
+            border-top: 1px solid rgba(255,255,255,.1);
+            padding: 18px 0;
+            text-align: center;
+            color: rgba(255,255,255,.55);
+            font-size: 12px;
+        }
+
+        /* =========================================================
+           زر العودة للأعلى
+        ========================================================= */
+
+        .back-top {
+            position: fixed;
+            left: 25px;
+            bottom: 25px;
+
+            width: 48px;
+            height: 48px;
+
+            border: none;
+            border-radius: 50%;
+
+            background: var(--gold);
+            color: var(--primary-dark);
+
+            display: grid;
+            place-items: center;
+
+            cursor: pointer;
+
+            opacity: 0;
+            visibility: hidden;
+
+            transform: translateY(20px);
+
+            transition: var(--transition);
+
+            z-index: 999;
+        }
+
+        .back-top.show {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        /* =========================================================
+           واتساب
+        ========================================================= */
+
+        .whatsapp {
+            position: fixed;
+            right: 25px;
+            bottom: 25px;
+
+            width: 55px;
+            height: 55px;
+
+            background: #25D366;
+            color: white;
+
+            border-radius: 50%;
+
+            display: grid;
+            place-items: center;
+
+            font-size: 27px;
+
+            box-shadow: 0 10px 25px rgba(37,211,102,.3);
+
+            z-index: 999;
+
+            transition: var(--transition);
+        }
+
+        .whatsapp:hover {
+            transform: scale(1.1);
+        }
+
+        /* =========================================================
+           Responsive
+        ========================================================= */
+
+        @media (max-width: 1000px) {
+
+            .nav-links {
+                position: fixed;
+                top: 78px;
+                right: -100%;
+
+                width: 280px;
+                height: calc(100vh - 78px);
+
+                background: var(--card);
+
+                flex-direction: column;
+                align-items: stretch;
+
+                padding: 25px;
+
+                box-shadow: var(--shadow-lg);
+
+                transition: .4s;
+            }
+
+            .nav-links.open {
+                right: 0;
+            }
+
+            .nav-links a {
+                padding: 14px;
+            }
+
+            .menu-btn {
+                display: grid;
+            }
+
+            .about-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .stage-grid,
+            .news-grid {
+                grid-template-columns: repeat(2,1fr);
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 700px) {
+
+            .top-content {
+                justify-content: center;
+            }
+
+            .top-info {
+                display: none;
+            }
+
+            .social-top {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .hero {
+                min-height: 600px;
+                text-align: center;
+            }
+
+            .hero-content {
+                margin: auto;
+            }
+
+            .hero-buttons {
+                justify-content: center;
+            }
+
+            .stats-box {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .stat:nth-child(2)::after {
+                display: none;
+            }
+
+            .stat:nth-child(3)::after {
+                display: block;
+            }
+
+            .section {
+                padding: 70px 0;
+            }
+
+            .features {
+                grid-template-columns: 1fr;
+            }
+
+            .stage-grid,
+            .news-grid,
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .about-image img {
+                height: 350px;
+            }
+
+            .experience {
+                width: 120px;
+                height: 120px;
+                right: 10px;
+            }
+
+            .cta-box {
+                padding: 45px 20px;
+            }
+
+            .cta-box h2 {
+                font-size: 25px;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .nav-tools .icon-btn:first-child {
+                display: none;
+            }
+        }
+
+        @media (max-width: 450px) {
+
+            .stats-box {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .hero h2 {
+                font-size: 2.1rem;
+            }
+
+            .hero p {
+                font-size: .95rem;
+            }
+
+            .logo-text h1 {
+                font-size: 16px;
+            }
+
+            .logo-icon {
+                width: 44px;
+                height: 44px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+<!-- =========================================================
+     الشريط العلوي
+========================================================= -->
+
+<div class="top-bar">
+
+    <div class="container top-content">
+
+        <div class="top-info">
+
+            <span>
+                <i class="fa-solid fa-phone"></i>
+                777 000 000
+            </span>
+
+            <span>
+                <i class="fa-solid fa-envelope"></i>
+                info@alwafaa-school.com
+            </span>
+
+            <span>
+                <i class="fa-solid fa-location-dot"></i>
+                اليمن
+            </span>
+
+        </div>
+
+        <div class="social-top">
+
+            <a href="#" aria-label="Facebook">
+                <i class="fab fa-facebook-f"></i>
+            </a>
+
+            <a href="#" aria-label="Instagram">
+                <i class="fab fa-instagram"></i>
+            </a>
+
+            <a href="#" aria-label="YouTube">
+                <i class="fab fa-youtube"></i>
+            </a>
+
+            <a href="#" aria-label="Telegram">
+                <i class="fab fa-telegram"></i>
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- =========================================================
+     القائمة الرئيسية
+========================================================= -->
+
+<header class="navbar">
+
+    <div class="container nav-content">
+
+        <a href="#home" class="logo">
+
+            <div class="logo-icon">
+                <i class="fa-solid fa-school"></i>
+            </div>
+
+            <div class="logo-text">
+
+                <h1>مدارس الوفاء</h1>
+
+                <span>
+                    نحو تعليم يصنع المستقبل
+                </span>
+
+            </div>
+
+        </a>
+
+
+        <nav class="nav-links" id="navLinks">
+
+            <a href="#home" class="active">
+                الرئيسية
+            </a>
+
+            <a href="#about">
+                عن المدرسة
+            </a>
+
+            <a href="#stages">
+                المراحل الدراسية
+            </a>
+
+            <a href="#news">
+                الأخبار
+            </a>
+
+            <a href="#contact">
+                تواصل معنا
+            </a>
+
+        </nav>
+
+
+        <div class="nav-tools">
+
+            <button class="icon-btn"
+                    id="themeBtn"
+                    title="الوضع الليلي">
+
+                <i class="fa-solid fa-moon"></i>
+
+            </button>
+
+            <button class="icon-btn menu-btn"
+                    id="menuBtn"
+                    title="القائمة">
+
+                <i class="fa-solid fa-bars"></i>
+
+            </button>
+
+        </div>
+
+    </div>
+
+</header>
+
+
+<!-- =========================================================
+     Hero
+========================================================= -->
+
+<section class="hero" id="home">
+
+    <div class="container">
+
+        <div class="hero-content">
+
+            <div class="hero-badge">
+
+                <i class="fa-solid fa-graduation-cap"></i>
+
+                مرحبًا بكم في مدارس الوفاء
+
+            </div>
+
+
+            <h2>
+
+                نبني العلم...
+                <span>ونصنع المستقبل</span>
+
+            </h2>
+
+
+            <p>
+
+                في مدارس الوفاء نؤمن أن التعليم ليس مجرد كتب ودروس،
+                بل رحلة لبناء شخصية متوازنة، مبدعة وقادرة على صناعة مستقبل أفضل.
+
+            </p>
+
+
+            <div class="hero-buttons">
+
+                <a href="#about"
+                   class="btn btn-primary">
+
+                    تعرف على المدرسة
+
+                    <i class="fa-solid fa-arrow-left"></i>
+
+                </a>
+
+
+                <a href="#contact"
+                   class="btn btn-outline">
+
+                    تواصل معنا
+
+                    <i class="fa-solid fa-phone"></i>
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+     الإحصائيات
+========================================================= -->
+
+<section class="stats">
+
+    <div class="container">
+
+        <div class="stats-box">
+
+            <div class="stat">
+
+                <div class="stat-icon">
+                    <i class="fa-solid fa-user-graduate"></i>
+                </div>
+
+                <h3>+500</h3>
+
+                <p>طالب وطالبة</p>
+
+            </div>
+
+
+            <div class="stat">
+
+                <div class="stat-icon">
+                    <i class="fa-solid fa-chalkboard-user"></i>
+                </div>
+
+                <h3>+50</h3>
+
+                <p>معلم ومعلمة</p>
+
+            </div>
+
+
+            <div class="stat">
+
+                <div class="stat-icon">
+                    <i class="fa-solid fa-award"></i>
+                </div>
+
+                <h3>+20</h3>
+
+                <p>عامًا من العطاء</p>
+
+            </div>
+
+
+            <div class="stat">
+
+                <div class="stat-icon">
+                    <i class="fa-solid fa-trophy"></i>
+                </div>
+
+                <h3>+100</h3>
+
+                <p>إنجاز وتميز</p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+     من نحن
+========================================================= -->
+
+<section class="section" id="about">
+
+    <div class="container">
+
+        <div class="section-head">
+
+            <div class="section-label">
+                من نحن
+            </div>
+
+            <h2 class="section-title">
+                مدرسة تصنع الفرق
+            </h2>
+
+            <p class="section-desc">
+                بيئة تعليمية آمنة تجمع بين العلم والقيم والإبداع.
+            </p>
+
+        </div>
+
+
+        <div class="about-grid">
+
+            <div class="about-image">
+
+                <img
+                    src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&w=1000&q=85"
+                    alt="طلاب المدرسة">
+
+                <div class="experience">
+
+                    <strong>20+</strong>
+
+                    <span>
+                        عامًا من الخبرة
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <div class="about-content">
+
+                <h3>
+                    تعليم متميز لمستقبل مشرق
+                </h3>
+
+                <p>
+
+                    نسعى في مدارس الوفاء إلى توفير بيئة تعليمية
+                    محفزة تساعد أبناءنا الطلاب على اكتشاف مواهبهم،
+                    وتنمية مهاراتهم، وتحقيق طموحاتهم.
+
+                </p>
+
+
+                <div class="features">
+
+                    <div class="feature">
+                        <i class="fa-solid fa-circle-check"></i>
+                        تعليم عالي الجودة
+                    </div>
+
+                    <div class="feature">
+                        <i class="fa-solid fa-circle-check"></i>
+                        كادر تربوي متميز
+                    </div>
+
+                    <div class="feature">
+                        <i class="fa-solid fa-circle-check"></i>
+                        أنشطة علمية وثقافية
+                    </div>
+
+                    <div class="feature">
+                        <i class="fa-solid fa-circle-check"></i>
+                        بيئة آمنة ومحفزة
+                    </div>
+
+                    <div class="feature">
+                        <i class="fa-solid fa-circle-check"></i>
+                        الاهتمام بالموهبة
+                    </div>
+
+                    <div class="feature">
+                        <i class="fa-solid fa-circle-check"></i>
+                        قيم وأخلاق
+                    </div>
+
+                </div>
+
+
+                <a href="#contact"
+                   class="btn btn-primary">
+
+                    تواصل مع الإدارة
+
+                    <i class="fa-solid fa-arrow-left"></i>
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+     المراحل الدراسية
+========================================================= -->
+
+<section class="section stages" id="stages">
+
+    <div class="container">
+
+        <div class="section-head">
+
+            <div class="section-label">
+                المراحل التعليمية
+            </div>
+
+            <h2 class="section-title">
+                مسيرة تعليمية متكاملة
+            </h2>
+
+            <p class="section-desc">
+                برامج تعليمية مناسبة لكل مرحلة عمرية.
+            </p>
+
+        </div>
+
+
+        <div class="stage-grid">
+
+            <div class="stage-card">
+
+                <div class="stage-icon">
+                    <i class="fa-solid fa-shapes"></i>
+                </div>
+
+                <h3>
+                    رياض الأطفال
+                </h3>
+
+                <p>
+                    بيئة ممتعة تساعد الطفل على التعلم واكتشاف مهاراته
+                    من خلال اللعب والأنشطة التفاعلية.
+                </p>
+
+            </div>
+
+
+            <div class="stage-card">
+
+                <div class="stage-icon">
+                    <i class="fa-solid fa-book-open"></i>
+                </div>
+
+                <h3>
+                    المرحلة الأساسية
+                </h3>
+
+                <p>
+                    بناء أساس علمي قوي وتنمية مهارات القراءة والكتابة
+                    والتفكير والإبداع.
+                </p>
+
+            </div>
+
+
+            <div class="stage-card">
+
+                <div class="stage-icon">
+                    <i class="fa-solid fa-user-graduate"></i>
+                </div>
+
+                <h3>
+                    المرحلة الثانوية
+                </h3>
+
+                <p>
+                    إعداد الطلاب للمرحلة الجامعية والحياة العملية
+                    وتنمية الشخصية والمهارات القيادية.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+     الأخبار
+========================================================= -->
+
+<section class="section" id="news">
+
+    <div class="container">
+
+        <div class="section-head">
+
+            <div class="section-label">
+                آخر الأخبار
+            </div>
+
+            <h2 class="section-title">
+                أخبار وإعلانات المدرسة
+            </h2>
+
+            <p class="section-desc">
+                تابعوا أهم أخبار وفعاليات مدارس الوفاء.
+            </p>
+
+        </div>
+
+
+        <div class="news-grid">
+
+            <article class="news-card">
+
+                <div class="news-image">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=900&q=85"
+                        alt="بداية العام الدراسي">
+
+                    <span class="news-date">
+                        2026
+                    </span>
+
+                </div>
+
+                <div class="news-content">
+
+                    <h3>
+                        انطلاق العام الدراسي الجديد
+                    </h3>
+
+                    <p>
+                        ترحب مدارس الوفاء بجميع طلابها وتعلن
+                        استعدادها لبدء عام دراسي جديد مليء بالنجاح.
+                    </p>
+
+                    <a href="#" class="read-more">
+                        اقرأ المزيد
+                        <i class="fa-solid fa-arrow-left"></i>
+                    </a>
+
+                </div>
+
+            </article>
+
+
+            <article class="news-card">
+
+                <div class="news-image">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1577896851231-70ef18881754?auto=format&fit=crop&w=900&q=85"
+                        alt="تكريم الطلاب">
+
+                    <span class="news-date">
+                        خبر
+                    </span>
+
+                </div>
+
+                <div class="news-content">
+
+                    <h3>
+                        تكريم الطلاب المتفوقين
+                    </h3>
+
+                    <p>
+                        احتفلت المدرسة بطلابها المتفوقين تقديرًا
+                        لجهودهم وتشجيعًا لهم على مواصلة النجاح.
+                    </p>
+
+                    <a href="#" class="read-more">
+                        اقرأ المزيد
+                        <i class="fa-solid fa-arrow-left"></i>
+                    </a>
+
+                </div>
+
+            </article>
+
+
+            <article class="news-card">
+
+                <div class="news-image">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=900&q=85"
+                        alt="أنشطة مدرسية">
+
+                    <span class="news-date">
+                        فعالية
+                    </span>
+
+                </div>
+
+                <div class="news-content">
+
+                    <h3>
+                        فعاليات وأنشطة طلابية
+                    </h3>
+
+                    <p>
+                        مجموعة من الأنشطة الثقافية والعلمية والرياضية
+                        لتنمية مواهب الطلاب ومهاراتهم.
+                    </p>
+
+                    <a href="#" class="read-more">
+                        اقرأ المزيد
+                        <i class="fa-solid fa-arrow-left"></i>
+                    </a>
+
+                </div>
+
+            </article>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+     دعوة للتسجيل
+========================================================= -->
+
+<section class="cta">
+
+    <div class="container">
+
+        <div class="cta-box">
+
+            <div class="cta-content">
+
+                <h2>
+                    ابدأ رحلة النجاح مع مدارس الوفاء
+                </h2>
+
+                <p>
+                    نفتح أبوابنا لأبنائنا الطلاب لبناء مستقبل
+                    مليء بالعلم والتميز والطموح.
+                </p>
+
+                <a href="#contact"
+                   class="btn btn-primary">
+
+                    تواصل معنا الآن
+
+                    <i class="fa-solid fa-arrow-left"></i>
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+     التواصل
+========================================================= -->
+
+<section class="section" id="contact">
+
+    <div class="container">
+
+        <div class="section-head">
+
+            <div class="section-label">
+                تواصل معنا
+            </div>
+
+            <h2 class="section-title">
+                نحن هنا لخدمتكم
+            </h2>
+
+            <p class="section-desc">
+                لأي استفسار أو معلومات عن التسجيل، تواصلوا معنا.
+            </p>
+
+        </div>
+
+
+        <div class="contact-grid">
+
+
+            <div class="contact-info">
+
+                <div class="contact-item">
+
+                    <div class="contact-icon">
+                        <i class="fa-solid fa-location-dot"></i>
+                    </div>
+
+                    <div>
+
+                        <h4>
+                            العنوان
+                        </h4>
+
+                        <p>
+                            اليمن - اكتب عنوان المدرسة هنا
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="contact-item">
+
+                    <div class="contact-icon">
+                        <i class="fa-solid fa-phone"></i>
+                    </div>
+
+                    <div>
+
+                        <h4>
+                            الهاتف
+                        </h4>
+
+                        <p>
+                            777 000 000
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="contact-item">
+
+                    <div class="contact-icon">
+                        <i class="fa-solid fa-envelope"></i>
+                    </div>
+
+                    <div>
+
+                        <h4>
+                            البريد الإلكتروني
+                        </h4>
+
+                        <p>
+                            info@alwafaa-school.com
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="contact-item">
+
+                    <div class="contact-icon">
+                        <i class="fa-solid fa-clock"></i>
+                    </div>
+
+                    <div>
+
+                        <h4>
+                            أوقات الدوام
+                        </h4>
+
+                        <p>
+                            السبت - الخميس | 7:00 صباحًا - 1:00 ظهرًا
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="contact-form">
+
+                <form id="contactForm">
+
+                    <div class="form-group">
+
+                        <label>
+                            الاسم
+                        </label>
+
+                        <input
+                            type="text"
+                            class="form-control"
+                            placeholder="اكتب اسمك"
+                            required>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label>
+                            رقم الهاتف
+                        </label>
+
+                        <input
+                            type="tel"
+                            class="form-control"
+                            placeholder="اكتب رقم الهاتف"
+                            required>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label>
